@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MonkQR — Custom UPI QR Poster Generator | By RiTik Jha</title>
+<meta name="description" content="MonkQR by RiTik Jha — free UPI QR code poster generator with anime, superhero comic, cyberpunk and royal theme store. Custom image, logo, colors. Download high-quality PNG.">
+<meta name="theme-color" content="#05040A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="brand"><span class="logo">▦</span><div><h1>MonkQR</h1><p>By RiTik Jha · Digital Monk</p></div></div>
+  <button id="installBtn" class="ghost" hidden>Install App</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>UPI QR Poster<br><span class="grad">Theme Store</span></h2>
+    <p>Photorealistic themes — Nature, Space, Weather, Cars, Business. Image upload karo ya theme tap karo, QR ready. Free, bina signup.</p>
+  </section>
+
+  <div class="layout">
+    <section class="panel controls">
+      <h3>1 · Payment Details</h3>
+      <label>UPI ID *<input id="upi" placeholder="yourname@okhdfcbank" autocomplete="off"></label>
+      <label>Payee / Shop Name<input id="payee" placeholder="Ritik Store"></label>
+      <div class="row">
+        <label>Amount ₹ (optional)<input id="amount" type="number" min="0" step="0.01" placeholder="Any amount"></label>
+        <label hidden>Note<input id="note" placeholder="Payment"></label>
+      </div>
+      <label hidden>Tagline<input id="tagline" placeholder="Scan & Pay · Thank You!"></label>
+      <div class="row" hidden><label>Phone (poster par)<input id="phone" placeholder="+91 ..."></label>
+      <label>Payment instruction<input id="instruction" placeholder="Scan karke pay karo"></label></div>
+
+      <h3>2 · Theme Store <span id="themeCount"></span></h3>
+      <input id="themeSearch" placeholder="🔍 Theme search karo — anime, chai, gym, devil...">
+      <div id="chips" class="chips"></div>
+      <div id="themes" class="themes"></div>
+      <h3>🏪 Business Poster Collection — Shop Templates</h3>
+      <p class="hint">Dukaan/business ke liye alag professional poster templates.</p>
+      <div id="bizThemes" class="themes"></div>
+
+      <h3>3 · Wallpaper Discovery — Marvel / DC / Sab Kuch</h3>
+      <p class="hint">Character wallpapers licensed-source results ya tumhare khud ke import hain — official Marvel/DC nahi, MonkQR affiliated nahi hai. Apni pasand ki wallpaper upload ya URL se import karo, original quality mein poster background banegi.</p>
+      <div id="heroChips" class="chips"></div>
+      <div class="row"><input id="discoverQ" placeholder="Search — Iron Man, Batman, thunderstorm, solar system...">
+      <select id="discoverSrc"><option value="openverse">Openverse (CC licensed)</option><option value="wikimedia">Wikimedia Commons</option></select></div>
+      <div class="row"><select id="resFilter"><option value="0">Resolution: Sab</option><option value="1280">HD 1280+</option><option value="1920">FHD 1920+</option><option value="2560">2K 2560+</option><option value="3840">4K 3840+</option></select>
+      <select id="oriFilter"><option value="any">Portrait + Landscape</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+      <button id="discoverBtn" class="primary" type="button">🔍 Wallpaper Dhundho</button>
+      <div id="discoverResults" class="themes"></div>
+      <label class="file">Apni gallery se wallpapers (multiple)<input id="galleryImgs" type="file" accept="image/*" multiple></label>
+      <div id="myGallery" class="themes"></div>
+      <div class="row"><input id="urlImport" placeholder="Wallpaper image URL paste karo"><button id="urlBtn" class="ghost" type="button">Import URL</button></div>
+      <h3>4 · Image Upload Karo — QR Ready</h3>
+      <label class="file">📷 Apni image upload karo<input id="bgImg" type="file" accept="image/*"></label>
+      <div class="row"><label>Brightness<input id="bright2" type="range" min="50" max="150" value="100"></label>
+      <label>Dark overlay<input id="overlay2" type="range" min="0" max="80" value="25"></label></div>
+      <label>Poster size
+        <select id="size"><option value="square">Square 1080×1080</option><option value="story">Story 1080×1920</option><option value="a4">A4 Print 2480×3508</option><option value="a5">A5 Print 1748×2480</option><option value="uhd">Ultra HD 2160×2160</option><option value="wall">Wallpaper 1440×2560</option></select>
+      </label>
+<div hidden aria-hidden="true">      <h3>4 · Customize</h3>
+      <div class="row">
+        <label>Primary color<input id="cPrimary" type="color" value="#00E5FF"></label>
+        <label>Accent color<input id="cAccent" type="color" value="#FF2BD6"></label>
+        <label>Text color<input id="cText" type="color" value="#FFFFFF"></label>
+      </div>
+      <div class="row">
+        <label>Font style
+          <select id="font"><option value="bold">Bold Modern</option><option value="comic">Comic Hero</option><option value="royal">Royal Serif</option><option value="mono">Tech Mono</option><option value="round">Round Friendly</option></select>
+        </label>
+        <label>QR dot style
+          <select id="dots"><option value="square">Square</option><option value="round">Rounded</option><option value="circle">Circle</option><option value="diamond">Diamond</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Frame
+          <select id="frame"><option value="glow">Neon Glow</option><option value="gold">Gold Double</option><option value="none">No Frame</option></select>
+        </label>
+        
+      </div>
+      
+      <label class="file">Center logo / photo<input id="logoImg" type="file" accept="image/*"></label>
+      <h3>5 · Pro Editor</h3>
+      <div class="row"><label>Brightness<input id="bright" type="range" min="50" max="150" value="100"></label>
+      <label>Contrast<input id="contrast" type="range" min="50" max="150" value="100"></label></div>
+      <div class="row"><label>Blur<input id="blur" type="range" min="0" max="12" value="0"></label>
+      <label>Overlay dark<input id="overlay" type="range" min="0" max="80" value="25"></label></div>
+      <div class="row"><label>QR size<input id="qrSize" type="range" min="55" max="95" value="72"></label>
+      <label>QR position Y<input id="qrY" type="range" min="-18" max="18" value="0"></label></div>
+      <div class="row"><label>Text size<input id="textSize" type="range" min="70" max="140" value="100"></label>
+      <label>Text position Y<input id="textY" type="range" min="-40" max="80" value="0"></label></div>
+      <div class="row"><label>Gradient BG 1<input id="grad1" type="color" value="#1b0f3b"></label>
+      <label>Gradient BG 2<input id="grad2" type="color" value="#FF2BD6"></label></div>
+      <label class="check"><input id="useGrad" type="checkbox"> Custom gradient background use karo</label>
+      <label class="check"><input id="decor" type="checkbox" checked> Decorative sparkles / frame corners</label>
+      <div class="row"><button id="undoBtn" class="ghost" type="button">↩ Undo</button><button id="redoBtn" class="ghost" type="button">↪ Redo</button></div>
+      <div class="row"><button id="saveDesign" class="ghost" type="button">💾 Save Design</button><button id="dupDesign" class="ghost" type="button">⧉ Duplicate</button><button id="resetDesign" class="ghost" type="button">Reset</button></div>
+      <div id="savedDesigns" class="chips"></div>
+      <label class="check"><input id="credit" type="checkbox" checked> Poster par chhota "Made with MonkQR" dikhao</label>
+</div>      <p class="hint">Sab kuch browser mein banta hai. UPI ID kahin upload nahi hoti.</p>
+    </section>
+
+    <section class="panel preview">
+      <h3>Live Preview</h3>
+      <canvas id="poster" width="1080" height="1080"></canvas>
+      <div class="actions">
+        <button id="download" class="primary">⬇ Download PNG (High Quality)</button>
+        <button id="share" class="ghost">Share</button>
+        <button id="print" class="ghost">Print</button>
+      </div>
+      <p id="msg" class="msg"></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p><b>MonkQR — By RiTik Jha</b> · Digital Monk Labs</p>
+  <p>THINK BEYOND. BUILD WITHOUT LIMITS.</p>
+  <p class="small">Theme artwork original hai — anime/comic-inspired styles, kisi film/character ki copy nahi.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
