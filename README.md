@@ -4,11 +4,11 @@
 
 <a href="https://monk-qr.vercel.app"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=24&duration=2600&pause=700&color=00E5FF&center=true&vCenter=true&width=900&lines=UPI+QR+Theme+Studio;84%2B+Photorealistic+Themes;Image+Upload+%E2%86%92+QR+Ready;By+RiTik+Jha+%C2%B7+Digital+Monk" alt="Typing intro"/></a>
 
-[![Live](https://img.shields.io/badge/LIVE-MonkQR-05040A?style=for-the-badge&logo=vercel&logoColor=00E5FF)](https://monk-qr.vercel.app)
-[![License: MIT](https://img.shields.io/badge/License-MIT-00E5FF?style=for-the-badge)](LICENSE)
-[![PWA](https://img.shields.io/badge/PWA-Installable-FF2BD6?style=for-the-badge)](#)
-[![Themes](https://img.shields.io/badge/Themes-84%2B-C6FF00?style=for-the-badge)](#-theme-library)
-[![By](https://img.shields.io/badge/By-RiTik_Jha-6D28D9?style=for-the-badge)](#)
+[![Live](assets/badges/live-monkqr.svg)](https://monk-qr.vercel.app)
+[![License: MIT](assets/badges/license-mit.svg)](LICENSE)
+[![PWA](assets/badges/pwa-installable.svg)](#)
+[![Themes](assets/badges/themes-84.svg)](#-theme-library)
+[![By](assets/badges/by-ritik-jha.svg)](#)
 
 **THINK BEYOND. BUILD WITHOUT LIMITS.**
 
